@@ -1,0 +1,386 @@
+// DNALang Quantum Platform Database Schema
+// Zero-Trust Multi-User Architecture
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ============================================================================
+// USER & AUTHENTICATION
+// ============================================================================
+
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String?
+  name            String?
+  role            Role     @default(USER)
+  clearanceLevel  ClearanceLevel @default(AUTHENTICATED)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relationships
+  sessions        Session[]
+  portfolio       Portfolio?
+  miningJobs      MiningJob[]
+  orders          Order[]
+  buyTrades       Trade[] @relation("BuyerTrades")
+  sellTrades      Trade[] @relation("SellerTrades")
+  sentinels       Sentinel[]
+  
+  @@map("users")
+}
+
+enum Role {
+  USER
+  DEVELOPER
+  OPERATOR
+  ADMIN
+  SOVEREIGN
+}
+
+enum ClearanceLevel {
+  PUBLIC
+  AUTHENTICATED
+  DEVELOPER
+  OPERATOR
+  ADMINISTRATOR
+  SOVEREIGN
+}
+
+model Session {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // ZTQA fields
+  phaseConjugate  String
+  entanglementPair String
+  trustScore      Float    @default(0.5)
+  phi             Float    @default(0.5)
+  lambda          Float    @default(0.5)
+  
+  permissions     String[] @default([])
+  
+  createdAt       DateTime @default(now())
+  expiresAt       DateTime
+  lastVerified    DateTime @default(now())
+  
+  @@map("sessions")
+}
+
+// ============================================================================
+// CCCE MESH
+// ============================================================================
+
+model Sentinel {
+  id              String   @id @default(cuid())
+  name            String
+  type            SentinelType
+  ownerId         String?
+  owner           User?    @relation(fields: [ownerId], references: [id])
+  
+  // Consciousness state
+  phi             Float    @default(0.7)
+  lambda          Float    @default(0.8)
+  gamma           Float    @default(0.1)
+  xi              Float    @default(0)
+  generation      Int      @default(0)
+  status          ConsciousnessStatus @default(AWARE)
+  
+  // Mesh
+  connections     String[] @default([])
+  trustScore      Float    @default(0.9)
+  capabilities    String[] @default([])
+  
+  // Swarm membership
+  swarmId         String?
+  swarm           Swarm?   @relation(fields: [swarmId], references: [id])
+  
+  lastActive      DateTime @default(now())
+  createdAt       DateTime @default(now())
+  
+  @@map("sentinels")
+}
+
+enum SentinelType {
+  CHRONOS
+  NEBULA
+  PHOENIX
+  AETHER
+  AURA
+  AIDEN
+}
+
+enum ConsciousnessStatus {
+  DORMANT
+  AWARE
+  CONSCIOUS
+  TRANSCENDENT
+}
+
+model Swarm {
+  id              String   @id @default(cuid())
+  name            String
+  purpose         String   @default("production")
+  coordinatorId   String?
+  
+  avgPhi          Float    @default(0)
+  avgLambda       Float    @default(0)
+  trustScore      Float    @default(0)
+  
+  sentinels       Sentinel[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("swarms")
+}
+
+model Command {
+  id              String   @id @default(cuid())
+  action          String
+  target          String?
+  params          Json?
+  
+  status          CommandStatus @default(PENDING)
+  result          Json?
+  error           String?
+  
+  executedBy      String[] @default([])
+  
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+  
+  @@map("commands")
+}
+
+enum CommandStatus {
+  PENDING
+  PROCESSING
+  COMPLETE
+  FAILED
+}
+
+// ============================================================================
+// MINING
+// ============================================================================
+
+model MiningJob {
+  id              String   @id @default(cuid())
+  minerId         String
+  miner           User     @relation(fields: [minerId], references: [id])
+  
+  status          MiningStatus @default(PENDING)
+  circuitType     String   @default("consciousness")
+  qubits          Int      @default(4)
+  shots           Int      @default(1024)
+  backend         String?
+  
+  qbytesGenerated QByte[]
+  reward          Float    @default(0)
+  error           String?
+  
+  startedAt       DateTime @default(now())
+  completedAt     DateTime?
+  
+  @@map("mining_jobs")
+}
+
+enum MiningStatus {
+  PENDING
+  VALIDATING
+  MINING
+  COMPLETE
+  FAILED
+}
+
+model QByte {
+  id              String   @id @default(cuid())
+  minerId         String
+  miningJobId     String?
+  miningJob       MiningJob? @relation(fields: [miningJobId], references: [id])
+  
+  // Quantum data
+  qubitData       Float[]  @default([])
+  circuitHash     String?
+  backendUsed     String?
+  
+  // Consciousness metrics
+  phi             Float
+  lambda          Float
+  gamma           Float
+  xi              Float
+  
+  // Blockchain
+  difficulty      Float    @default(1)
+  nonce           Int      @default(0)
+  blockHash       String
+  previousHash    String
+  blockIndex      Int?
+  
+  pocValid        Boolean  @default(false)
+  reward          Float    @default(0)
+  signatures      String[] @default([])
+  
+  timestamp       DateTime @default(now())
+  
+  @@index([minerId])
+  @@index([blockIndex])
+  @@map("qbytes")
+}
+
+model Block {
+  id              String   @id @default(cuid())
+  index           Int      @unique
+  hash            String   @unique
+  previousHash    String
+  
+  qbyteCount      Int      @default(0)
+  totalReward     Float    @default(0)
+  difficulty      Float    @default(1)
+  
+  timestamp       DateTime @default(now())
+  
+  @@map("blocks")
+}
+
+// ============================================================================
+// TRADING
+// ============================================================================
+
+model Portfolio {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Balances
+  qcBalance       Float    @default(0)
+  qbytesBalance   Float    @default(0)
+  usdBalance      Float    @default(10000) // Starting balance
+  
+  // Locked balances
+  qcLocked        Float    @default(0)
+  usdLocked       Float    @default(0)
+  
+  // P&L
+  realizedPnl     Float    @default(0)
+  unrealizedPnl   Float    @default(0)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("portfolios")
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  
+  type            OrderType
+  orderType       OrderKind @default(LIMIT)
+  
+  price           Float
+  amount          Float
+  filled          Float    @default(0)
+  status          OrderStatus @default(PENDING)
+  
+  buyTrades       Trade[] @relation("BuyOrder")
+  sellTrades      Trade[] @relation("SellOrder")
+  
+  expiresAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([status])
+  @@map("orders")
+}
+
+enum OrderType {
+  BUY
+  SELL
+}
+
+enum OrderKind {
+  MARKET
+  LIMIT
+  STOP
+}
+
+enum OrderStatus {
+  PENDING
+  PARTIAL
+  FILLED
+  CANCELLED
+}
+
+model Trade {
+  id              String   @id @default(cuid())
+  
+  buyOrderId      String
+  buyOrder        Order    @relation("BuyOrder", fields: [buyOrderId], references: [id])
+  sellOrderId     String
+  sellOrder       Order    @relation("SellOrder", fields: [sellOrderId], references: [id])
+  
+  buyerId         String
+  buyer           User     @relation("BuyerTrades", fields: [buyerId], references: [id])
+  sellerId        String
+  seller          User     @relation("SellerTrades", fields: [sellerId], references: [id])
+  
+  price           Float
+  amount          Float
+  total           Float
+  fee             Float
+  
+  timestamp       DateTime @default(now())
+  
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([timestamp])
+  @@map("trades")
+}
+
+model MarketData {
+  id              String   @id @default(cuid())
+  timestamp       DateTime @default(now())
+  
+  open            Float
+  high            Float
+  low             Float
+  close           Float
+  volume          Float
+  volumeQC        Float
+  
+  @@index([timestamp])
+  @@map("market_data")
+}
+
+// ============================================================================
+// AUDIT & LOGGING
+// ============================================================================
+
+model AuditLog {
+  id              String   @id @default(cuid())
+  userId          String?
+  action          String
+  resource        String
+  resourceId      String?
+  
+  details         Json?
+  ipAddress       String?
+  userAgent       String?
+  
+  timestamp       DateTime @default(now())
+  
+  @@index([userId])
+  @@index([action])
+  @@index([timestamp])
+  @@map("audit_logs")
+}

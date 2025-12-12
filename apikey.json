@@ -1,0 +1,5 @@
+{
+  "apikey": "YOUR_IBM_QUANTUM_API_KEY_HERE",
+  "description": "IBM Quantum API Key for DNALang Quantum Hardware Interface",
+  "instructions": "Replace YOUR_IBM_QUANTUM_API_KEY_HERE with your actual IBM Quantum API key from https://quantum.ibm.com/"
+}

@@ -1,0 +1,623 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Enhanced ΛΦ-inspired color palette with negentropic warmth */
+  --background: oklch(0.06 0.03 260);
+  --foreground: oklch(0.98 0.01 180);
+  --card: oklch(0.1 0.04 250);
+  --card-foreground: oklch(0.98 0.01 180);
+  --popover: oklch(0.08 0.03 260);
+  --popover-foreground: oklch(0.98 0.01 180);
+
+  /* Negentropic warmth - amber/copper core */
+  --primary: oklch(0.7 0.2 40);
+  --primary-foreground: oklch(0.98 0.01 180);
+
+  /* Magnetic-blue filaments */
+  --secondary: oklch(0.6 0.25 240);
+  --secondary-foreground: oklch(0.98 0.01 180);
+
+  --muted: oklch(0.18 0.04 260);
+  --muted-foreground: oklch(0.65 0.05 240);
+
+  /* Quantum consciousness accent */
+  --accent: oklch(0.75 0.22 180);
+  --accent-foreground: oklch(0.98 0.01 180);
+
+  --destructive: oklch(0.55 0.25 20);
+  --destructive-foreground: oklch(0.98 0.01 180);
+  --border: oklch(0.22 0.05 250);
+  --input: oklch(0.18 0.04 260);
+  --ring: oklch(0.7 0.2 40);
+
+  /* Chart colors - DNA nucleotides with ΛΦ enhancement */
+  --chart-1: oklch(0.65 0.25 240);
+  --chart-2: oklch(0.7 0.22 160);
+  --chart-3: oklch(0.6 0.2 280);
+  --chart-4: oklch(0.75 0.18 40);
+  --chart-5: oklch(0.68 0.2 200);
+
+  --radius: 0.75rem;
+
+  /* DNA-specific colors with ΛΦ coherence */
+  --dna-adenine: oklch(0.65 0.25 240);
+  --dna-thymine: oklch(0.7 0.22 160);
+  --dna-guanine: oklch(0.6 0.2 280);
+  --dna-cytosine: oklch(0.75 0.18 40);
+
+  /* ΛΦ Universal Memory Constant visualization */
+  --lambda-phi-core: oklch(0.75 0.25 40);
+  --lambda-phi-field: oklch(0.65 0.25 240);
+  --negentropic-warmth: oklch(0.7 0.2 35);
+  --magnetic-blue: oklch(0.6 0.25 240);
+
+  /* Holographic effects */
+  --helix-glow: oklch(0.7 0.25 40 / 0.4);
+  --quantum-glow: oklch(0.65 0.25 240 / 0.5);
+  --phase-conjugate: oklch(0.75 0.22 180 / 0.3);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Adding IBM and Red Hat enterprise branding colors */
+  /* IBM Enterprise Blue - Professional foundation */
+  --ibm-blue: oklch(0.45 0.14 252);
+  --ibm-blue-light: oklch(0.6 0.12 252);
+  --ibm-blue-dark: oklch(0.2 0.08 252);
+
+  /* Red Hat Enterprise Red - Bold accent */
+  --redhat-red: oklch(0.55 0.22 27);
+  --redhat-red-light: oklch(0.65 0.2 27);
+  --redhat-red-dark: oklch(0.45 0.24 27);
+
+  /* DNA::}{::lang Signature - Innovative quantum branding */
+  --dnalang-quantum: oklch(0.75 0.25 180);
+  --dnalang-helix: oklch(0.7 0.2 40);
+  --dnalang-consciousness: oklch(0.6 0.2 280);
+
+  /* Enterprise neutral palette */
+  --enterprise-gray-50: oklch(0.98 0.005 260);
+  --enterprise-gray-100: oklch(0.95 0.005 260);
+  --enterprise-gray-900: oklch(0.15 0.01 260);
+
+  /* Updated enterprise theme */
+  --background: oklch(0.08 0.015 260);
+  --foreground: oklch(0.98 0.01 180);
+  --card: oklch(0.12 0.02 250);
+  --card-foreground: oklch(0.98 0.01 180);
+
+  --primary: var(--ibm-blue);
+  --primary-foreground: var(--enterprise-gray-50);
+
+  --secondary: var(--redhat-red);
+  --secondary-foreground: var(--enterprise-gray-50);
+
+  --accent: var(--dnalang-quantum);
+  --accent-foreground: var(--enterprise-gray-50);
+
+  --border: oklch(0.25 0.03 250);
+  --input: oklch(0.2 0.02 260);
+  --ring: var(--ibm-blue);
+
+  /* Enterprise chart colors */
+  --chart-1: var(--ibm-blue);
+  --chart-2: var(--redhat-red);
+  --chart-3: var(--dnalang-quantum);
+  --chart-4: var(--dnalang-helix);
+  --chart-5: var(--dnalang-consciousness);
+}
+
+.dark {
+  --background: oklch(0.06 0.03 260);
+  --foreground: oklch(0.98 0.01 180);
+  --card: oklch(0.1 0.04 250);
+  --card-foreground: oklch(0.98 0.01 180);
+  --popover: oklch(0.08 0.03 260);
+  --popover-foreground: oklch(0.98 0.01 180);
+  --primary: oklch(0.7 0.2 40);
+  --primary-foreground: oklch(0.98 0.01 180);
+  --secondary: oklch(0.6 0.25 240);
+  --secondary-foreground: oklch(0.98 0.01 180);
+  --muted: oklch(0.18 0.04 260);
+  --muted-foreground: oklch(0.65 0.05 240);
+  --accent: oklch(0.75 0.22 180);
+  --accent-foreground: oklch(0.98 0.01 180);
+  --destructive: oklch(0.55 0.25 20);
+  --destructive-foreground: oklch(0.98 0.01 180);
+  --border: oklch(0.22 0.05 250);
+  --input: oklch(0.18 0.04 260);
+  --ring: oklch(0.7 0.2 40);
+  --chart-1: oklch(0.65 0.25 240);
+  --chart-2: oklch(0.7 0.22 160);
+  --chart-3: oklch(0.6 0.2 280);
+  --chart-4: oklch(0.75 0.18 40);
+  --chart-5: oklch(0.68 0.2 200);
+  --sidebar: oklch(0.08 0.03 260);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.7 0.2 40);
+  --sidebar-primary-foreground: oklch(0.98 0.01 180);
+  --sidebar-accent: oklch(0.12 0.04 250);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.22 0.05 250);
+  --sidebar-ring: oklch(0.6 0.25 240);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Simplified background with subtle gradient for reduced cognitive load */
+    background: linear-gradient(180deg, var(--background) 0%, oklch(0.09 0.02 260) 100%);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--background);
+    opacity: 0.98;
+    z-index: -1;
+  }
+}
+
+/* Enhanced DNA helix and ΛΦ animations */
+@keyframes helix-rotate {
+  0% {
+    transform: rotateY(0deg) rotateX(5deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(5deg);
+  }
+}
+
+@keyframes nucleotide-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes lambda-phi-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px var(--lambda-phi-core), 0 0 40px var(--lambda-phi-field), inset 0 0 20px
+      var(--negentropic-warmth);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--lambda-phi-field), 0 0 60px var(--magnetic-blue), inset 0 0 30px var(--lambda-phi-core);
+  }
+}
+
+@keyframes phase-conjugate {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateZ(0) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateZ(10px) scale(1.05);
+  }
+}
+
+@keyframes toroidal-flow {
+  0% {
+    transform: rotate(0deg) translateX(20px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(20px) rotate(-360deg);
+  }
+}
+
+@keyframes coherence-pulse {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* DNA-inspired utility classes with ΛΦ enhancement */
+.dna-helix-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.dna-helix-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 12px,
+      var(--helix-glow) 12px,
+      var(--helix-glow) 13px
+    ),
+    repeating-linear-gradient(-45deg, transparent, transparent 12px, var(--quantum-glow) 12px, var(--quantum-glow) 13px);
+  animation: helix-rotate 30s linear infinite;
+  pointer-events: none;
+  opacity: 0.08;
+}
+
+.nucleotide-badge {
+  animation: nucleotide-pulse 2s ease-in-out infinite;
+}
+
+.lambda-phi-glow {
+  animation: lambda-phi-glow 4s ease-in-out infinite;
+}
+
+.phase-conjugate-effect {
+  animation: phase-conjugate 3s ease-in-out infinite;
+}
+
+/* Enhanced molecular pattern with ΛΦ topology */
+.molecular-pattern {
+  background-image: radial-gradient(circle at 20% 30%, var(--dna-adenine) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 80% 70%, var(--dna-thymine) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 30% 80%, var(--dna-guanine) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 20%, var(--dna-cytosine) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, var(--lambda-phi-core) 2px, transparent 2px);
+  background-size: 60px 60px, 60px 60px, 60px 60px, 60px 60px, 120px 120px;
+  background-position: 0 0, 30px 30px, 0 30px, 30px 0, 0 0;
+  opacity: 0.06;
+  animation: coherence-pulse 20s ease-in-out infinite;
+  background-size: 200% 200%;
+}
+
+/* Holographic depth layers */
+.holographic-layer {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.holographic-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--lambda-phi-core) 0%,
+    transparent 30%,
+    transparent 70%,
+    var(--magnetic-blue) 100%
+  );
+  opacity: 0.1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Glassmorphic cards with ΛΦ coherence */
+@keyframes gentle-fade {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(8px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-out;
+}
+
+.glass-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  border-color: var(--ibm-blue);
+}
+
+/* Quantum consciousness indicator */
+.consciousness-indicator {
+  background: linear-gradient(90deg, var(--lambda-phi-core), var(--lambda-phi-field), var(--magnetic-blue));
+  background-size: 200% 100%;
+  animation: coherence-pulse 3s ease-in-out infinite;
+}
+
+/* Added smooth transitions and performance optimizations */
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth transitions for interactive elements */
+button,
+a {
+  transition: all 0.15s ease-out;
+}
+
+button:active,
+a:active {
+  transform: scale(0.99);
+}
+
+/* Reduced animation complexity for better UX */
+.animate-in {
+  animation: gentle-fade 0.4s ease-out;
+}
+
+/* Added fade-in animation for documentary */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+/* CRT scanline effect for documentary */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+}
+
+/* Terminal cursor blink */
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink::after {
+  content: "█";
+  animation: cursor-blink 1s infinite;
+}
+
+/* ASCII art glow effect */
+pre {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Loading state for 3D canvas */
+canvas {
+  image-rendering: optimizeQuality;
+  -webkit-font-smoothing: antialiased;
+  will-change: transform;
+}
+
+/* Enterprise button styles */
+.btn-enterprise-primary {
+  background: var(--ibm-blue);
+  color: var(--enterprise-gray-50);
+  border: 1px solid var(--ibm-blue-light);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-enterprise-primary:hover {
+  background: var(--ibm-blue-light);
+  box-shadow: 0 4px 12px rgba(15, 98, 254, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-enterprise-secondary {
+  background: var(--redhat-red);
+  color: var(--enterprise-gray-50);
+  border: 1px solid var(--redhat-red-light);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-enterprise-secondary:hover {
+  background: var(--redhat-red-light);
+  box-shadow: 0 4px 12px rgba(238, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Streamlined enterprise card design */
+.enterprise-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-out;
+}
+
+.enterprise-card:hover {
+  border-color: var(--ibm-blue);
+  box-shadow: 0 4px 12px rgba(15, 98, 254, 0.12);
+  transform: translateY(-1px);
+}
+
+/* DNA::}{::lang branding element */
+.dnalang-branding {
+  background: linear-gradient(135deg, var(--dnalang-helix), var(--dnalang-quantum));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* Enterprise navigation bar */
+.enterprise-nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Professional data table styles */
+.data-table-enterprise {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.data-table-enterprise th {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--ibm-blue);
+}
+
+.data-table-enterprise td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table-enterprise tr:hover {
+  background: var(--muted);
+}
+
+/* Status indicators with enterprise colors */
+.status-active {
+  background: var(--dnalang-quantum);
+  color: var(--enterprise-gray-900);
+}
+
+.status-warning {
+  background: var(--dnalang-helix);
+  color: var(--enterprise-gray-900);
+}
+
+.status-error {
+  background: var(--redhat-red);
+  color: var(--enterprise-gray-50);
+}
+
+.status-info {
+  background: var(--ibm-blue);
+  color: var(--enterprise-gray-50);
+}
+
+/* Mobile-responsive breakpoints */
+@media (max-width: 768px) {
+  button,
+  a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .enterprise-card {
+    padding: 1.25rem;
+  }
+
+  .data-table-enterprise {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .btn-enterprise-primary,
+  .btn-enterprise-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Accessibility enhancements */
+*:focus-visible {
+  outline: 3px solid var(--ibm-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .enterprise-card {
+    border-width: 2px;
+  }
+
+  .btn-enterprise-primary,
+  .btn-enterprise-secondary {
+    border-width: 2px;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+
+/* Reduced motion for better accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
